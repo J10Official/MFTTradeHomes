@@ -2,6 +2,17 @@
 
 A production-grade, strategy-agnostic backtesting framework for NSE index options. Built from scratch (no Backtrader / Zipline / web frameworks) using only `pandas`, `numpy`, `matplotlib`, and `click`. Implements the assignment's ATM straddle strategy on NIFTY and BANKNIFTY tick data with strict anti-look-ahead-bias guarantees, parquet caching, hyperparameter tuning with train/test split, and a full analytics suite.
 
+## Start here
+
+| Goal | Where to go |
+|---|---|
+| Run the existing example | [How to Run](#how-to-run-single-command) and [Synthetic Data Generator](#synthetic-data-generator) |
+| Understand the implementation | [Architecture](#architecture) and [How to Add a New Strategy](#how-to-add-a-new-strategy) |
+| Inspect reported outputs | [Results Summary](#results-summary) and the tracked [results](results/) |
+| Review assumptions and checks | [Assumptions](#assumptions), [Look-Ahead Bias Statement](#look-ahead-bias-statement), and [Testing](#testing) |
+
+The reported historical backtest and the synthetic demo serve different purposes. The backtest records the stated strategy and assumptions; the demo provides a small entry point to the framework. Use the implementation tests to assess correctness rather than inferring it from a strategy's gains or losses.
+
 ```text
                          ┌──────────────┐
                          │ run_backtest │  (click CLI: run / tune / clear-cache)
